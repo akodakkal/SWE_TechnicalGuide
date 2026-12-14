@@ -19,6 +19,7 @@ Install following Python packages using the commands below:
 python -m pip install scipy
 python -m pip install matplotlib
 python -m pip install ffmpeg
+python -m pip install --upgrade --force-reinstall --no-cache-dir h5py
 ```
 
 ## **3. Enable the “long paths” handling**
