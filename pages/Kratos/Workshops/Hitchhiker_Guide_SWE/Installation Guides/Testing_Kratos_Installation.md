@@ -31,7 +31,7 @@ Open Visual Studio Code and click “File/Open Folder…”. Then select the fol
 ### 2. Run the simulation:
 Open a terminal in Visual Studio Code by clicking “Terminal/New Terminal”. Then execute the following command:
 ```shell
-$ python MainKratos.py
+python MainKratos.py
 ```
 You should see some time step information in the terminal, which means that the simulation is running.
 
