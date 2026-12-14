@@ -372,10 +372,11 @@ The Credentials for the CIP-Pool computer <!-- (normal computer) and the Cluster
 The login is done directly through the "ssh" command in the Git Bash terminal:
 
 ```shell
-$ ssh <user-name>@<IP-address>
+ssh <user-name>@<IP-address>
 ```
 
 <!--**Note: Some operating systems might have problems connecting via ssh to the cluster, due to the old operating system at the cluster, that is why we use the parameter "-oHostKeyAlgorithms=+ssh-dss". If you face any error using this command try to substitute it for "-oHostKeyAlgorithms=+ssh-rsa"*-->
+**Note: Donot put "<>" in the commands; eg : ssh abc@123
 
 ___
 ### 3.3 Transfer files
@@ -393,14 +394,14 @@ The next step is to transfer your simulation file to your group folder in the cl
   
 - To copy from your personal computer to the remote location, type in your terminal (mind the spaces):
   ```shell  
-  $ scp -r <folder-to-copy> <user-name>@<IP-address>:<path>
+  scp -r <folder-to-copy> <user-name>@<IP-address>:<path>
   ```
-<!--
+
 - To copy from the statik computer to the remote location, type in your terminal:
   ```shell
-  $ scp -r -oHostKeyAlgorithms=+ssh-dss <user-name>@<IP-address>:<path-folder-to-copy> <paste-destination>
+  scp -r -oHostKeyAlgorithms=+ssh-dss <user-name>@<IP-address>:<path-folder-to-copy> <paste-destination>
   ```
-  -->
+
 Remember to put the parameter `-r` so the folder and all the contents can be copied. If you only want a file, omit the parameter `-r`. 
 
 ___
@@ -419,17 +420,17 @@ We use the screen command to detach and reattach to a terminal session.
 You can use the following commands 
 - To create a screen 
 ```shell
-$ screen -S <name_of_screen>
+screen -S <name_of_screen>
 ```
 - To detach from a screen use Ctrl+A then D
 
 - To view all the screens that are active 
 ```shell
-$ screen -ls
+screen -ls
 ```
 - To reattch to a screen 
 ```shell
-$ screen -r <name_of_screen>
+screen -r <name_of_screen>
 ```
 - To kill a screen type 'exit' inside the respective screen 
 
@@ -439,20 +440,20 @@ Let us imagine, that you want to run a script (e.g. MainKratosCustom.py) located
 - Log in on the respective remote computer (see instructions above).
 - Navigate to the folder where you have the script you want to run:
 ```shell
-$ cd <path-to-simulation-folder>
+cd <path-to-simulation-folder>
 ```
 
 - Start Kratos environment
 ```shell
-$ startkratos
+startkratos
 ```
 - Keep the number of OpenMP threads to 8
 ```shell
-$ export OMP_NUM_THREADS=8
+export OMP_NUM_THREADS=8
 ```
 - Run the simulation
 ```shell
-$ python3 MainKratosCustom.py > simulation.log
+python3 MainKratosCustom.py > simulation.log
 ```
 <!--
 - Using the template you have in `../Documents/Templates/q_run.sh` create a **q_run.sh** file and save it in the same folder than your **MainKratosCustom.py**. This file is in charge of running the simulation. **Please specify your** ***\<job-name\>*** **(it must start with a "G" followed by the number of your group, and preferably something below 8 characters total)**. You can also change the error (after -e) and output (after -o) file names, which will serve to output any errors that might happen during the simulation and the standard prompt output respectively. By last, write the command that you want to execute. In your case: 
@@ -470,17 +471,17 @@ The simulation will be using MPI parallel processing feature, which speeds up yo
 
 - Using the template you have in `../Documents/Templates/q_submit.sh` create a **q_submit.sh** file and save it in the same folder than your **MainKratosCustom.py**. This file helps you launch the job, calling the **q_run.sh** file. To do it, just execute it:
 ```shell
-$ sh q_submit.sh
+sh q_submit.sh
 ```
 
 - As an alternative to the previous step, one can also run the command to launch the job directly in the terminal, so the **q_submit.sh** file is not needed:
 ```shell
-$ qsub -pe impi_tight_fu <num-of-cores> -V q_run.sh
+qsub -pe impi_tight_fu <num-of-cores> -V q_run.sh
 ```
 -->
 - If a simulation is running, go to one of the output files and use the following command to visualize the last lines and check that they are being written:
 ```shell
-$ tail -n <number-of-lines-to-print> <output-file-name>
+tail -n <number-of-lines-to-print> <output-file-name>
 ```   
 
 When the simulation ends, you can then copy the results back to your computer, the same way you copied the results from your computer to the cluster, just the other way around. The next step is the [postprocessing of the simulation results](Postprocessing.md).
