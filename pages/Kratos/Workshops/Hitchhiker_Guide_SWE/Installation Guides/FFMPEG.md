@@ -27,17 +27,17 @@ If installed correctly, this will display the FFmpeg version and configuration d
 In ubuntu, start by updating the packages list:
 
 ```shell
-$ sudo apt update
+sudo apt update
 ```
 
 Next, install FFmpeg by typing the following command:
 
 ```shell
-$ sudo apt-get install ffmpeg
+sudo apt-get install ffmpeg
 ```
 
 Verify your installation using:
 
 ```shell
-$ ffmpeg -version
+ffmpeg -version
 ```
